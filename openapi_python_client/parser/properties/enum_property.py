@@ -118,7 +118,10 @@ class EnumProperty(PropertyProtocol):
             )
 
         class_name = data.title or name
-        if parent_name:
+        if class_name in ["request_currency_type_0", "response_currency_type_0"]:
+            # special bypass for two query param that exists on every single endpoint
+            pass
+        elif parent_name:
             class_name = f"{utils.pascal_case(parent_name)}{utils.pascal_case(class_name)}"
         class_info = Class.from_string(string=class_name, config=config)
         var_names = data.model_extra.get("x-enum-varnames", []) if data.model_extra else []

@@ -66,7 +66,8 @@ class ModelProperty(PropertyProtocol):
             process_properties: Determines whether the new ModelProperty will be initialized with property data
         """
         if not config.use_path_prefixes_for_title_model_names and data.title:
-            class_string = data.title
+            # biased towards name to avoid collisions with other models and align with the practice in datamodel-codegen
+            class_string = name
         else:
             title = data.title or name
             if parent_name:
