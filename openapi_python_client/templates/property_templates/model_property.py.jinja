@@ -1,5 +1,5 @@
 {% macro construct_function(property, source) %}
-{{ property.class_info.name }}.from_dict({{ source }})
+{{ property.class_info.name }}.model_validate({{ source }})
 {% endmacro %}
 
 {% from "property_templates/property_macros.py.jinja" import construct_template %}
@@ -11,7 +11,7 @@
 {% macro check_type_for_construct(property, source) %}isinstance({{ source }}, dict){% endmacro %}
 
 {% macro transform(property, source, destination, declare_type=True) %}
-{% set transformed = source + ".to_dict()" %}
+{% set transformed = source + ".model_dump(mode=\"json\", by_alias=True)" %}
 {% set type_string = property.get_type_string(json=True) %}
 {% if property.required %}
 {{ destination }} = {{ transformed }}
